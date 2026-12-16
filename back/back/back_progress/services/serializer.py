@@ -140,7 +140,7 @@ class ObjectiveSerializer(serializers.ModelSerializer) :
     def validate_title(self, value) :
 
         #On vérifie si les caractères sont autorisé
-        if not all(char.isalnum() or char in ["-", ".", " "] for char in value) :
+        if not all(char.isalnum() or char in ["-", ".", " ", "_", "'"] for char in value) :
             raise serializers.ValidationError("Le nom des objectif contient des caractères interdit.")
         return value
 
@@ -156,7 +156,7 @@ class ProjectSerializer(serializers.ModelSerializer) :
     def validate_title(self, value) :
 
         #On vérifie si les caractères sont autorisé
-        if not all(char.isalnum() or char in ["-", ".", " ", "_"] for char in value) :
+        if not all(char.isalnum() or char in ["-", ".", " ", "_", "'"] for char in value) :
             raise serializers.ValidationError("Le nom du projet contient des caractères interdit.")
         
         return value

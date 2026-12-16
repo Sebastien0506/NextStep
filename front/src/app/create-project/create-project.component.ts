@@ -7,6 +7,7 @@ import { MatOption } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CreateProjectService } from './create-project.service';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-create-project',
   standalone: true,
@@ -16,7 +17,7 @@ import { CreateProjectService } from './create-project.service';
 })
 export class CreateProjectComponent {
 
-  constructor(private createProjectService: CreateProjectService){}
+  constructor(private createProjectService: CreateProjectService, private router: Router){}
 
   private snackBar = inject(MatSnackBar);
 
@@ -93,7 +94,7 @@ export class CreateProjectComponent {
     }
 
     //On fait le regex pour le titre du projet
-    const regexTitleProject = /^[\p{L}\p{N} .\-_]+$/u;
+    const regexTitleProject = /^[\p{L}\p{N}\s'_-]+$/u;
 
     //On vérife que le titre contient uniquement des caractères autorisé
     if (!regexTitleProject.test(titleProject)){
@@ -162,7 +163,7 @@ export class CreateProjectComponent {
     }
 
     //On crée le regex
-    const regexTitleObjectifs = /^[\p{L}\p{N} .\-_]+$/u;
+    const regexTitleObjectifs = /^[\p{L}\p{N}\s'_-]+$/u;
    //pour chaque objectif on vérifie qu'il ne contient pas de caractères interdit
     for(const objectifItem of objectif){
       const titleObjectifs = objectifItem.title?.trim();
@@ -211,14 +212,23 @@ export class CreateProjectComponent {
     console.log("data :", data);
     this.createProjectService.sendRequestCreateProject(data).subscribe({
       next: (res) => {
-        this.successMessage.set(res.success ?? '');
-        this.snackBar.open(
-          this.successMessage(),
-          "Fermer",
-          {
-            duration: 3000
+        //Si le status de la réponse est 200
+        if(res.status === 201){
+          //On récupère le message
+          if(res.body){
+            this.successMessage.set(res.body.success);
           }
-        )
+          //On ouvre une snackbar
+          this.snackBar.open(
+            this.successMessage(),
+            "Fermer",
+            {
+              duration: 3000
+            }
+          )
+          //On fait la redirection après la création du projet
+          this.router.navigate(["/myProject"]);
+        }
       },
       error: (err) => {
         console.error(err);
