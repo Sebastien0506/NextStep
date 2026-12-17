@@ -1,7 +1,7 @@
 import { Component, signal, inject } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogClose } from '@angular/material/dialog';
 import { CreateProjectComponent } from '../create-project/create-project.component';
 import { RouterLink } from '@angular/router';
 import { MyProject, MyProjectService, Objective } from './my-project.service';
@@ -10,10 +10,14 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
+import { DeleteProjectService } from '../delete-project/delete-project.service';
+import { DeleteProjectComponent } from '../delete-project/delete-project.component';
+import { MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { delay, timeout } from 'rxjs';
 @Component({
   selector: 'app-my-project',
   standalone: true,
-  imports: [MatProgressBarModule, MatIcon, MatButtonModule, RouterLink, MatExpansionPanel, MatAccordion, MatExpansionPanelTitle, MatExpansionPanelHeader, MatCheckboxModule, MatExpansionPanelDescription],
+  imports: [MatProgressBarModule, MatIcon, MatButtonModule, RouterLink, MatExpansionPanel, MatAccordion, MatExpansionPanelTitle, MatExpansionPanelHeader, MatCheckboxModule, MatExpansionPanelDescription, MatProgressSpinnerModule, MatDialogClose],
   templateUrl: './my-project.component.html',
   styleUrl: './my-project.component.css'
 })
@@ -29,23 +33,36 @@ export class MyProjectComponent {
   readonly panelOpenState = signal(false);
   isCompleted = signal(false);
 
+  //On initialise isLoading pour le chargement des projets
+  isLoading: boolean = true;
+
   //On déclare la variable pour stocker tous les objectif accompli
   objectiveAccompleted: boolean[] = [];
 
   successMessage = signal("");
-
+  
+  errorMessage = signal("");
 
   ngOnInit(){
-    this.myProjectService.getMyProject().subscribe({
+    this.myProjectService.getMyProject().pipe(timeout(15000)).subscribe({
       next: (data) => {
         this.myProject = data;
         console.log("Mes projet :", this.myProject);
-
-        
-        
-        
+        this.isLoading = false;
       },
       error: (err) => {
+        this.isLoading = false;
+
+        if(err.name === "TimeoutError"){
+          this.errorMessage.set("Le délai de réponse est dépassé.");
+          this.snackBar.open(
+            this.errorMessage(),
+            "Fermer",
+            {
+              duration: 3000
+            }
+          )
+        }
         console.error(err);
       }
     })
@@ -114,30 +131,15 @@ export class MyProjectComponent {
   }
 
   deleteProject(projectId: number){
-    console.log("id du projet:", projectId);
-    //On fait la requête pour supprimer l'objectif
-    this.myProjectService.sendDeleteProject(projectId).subscribe({
-      next: (res) => {
-        if (res.status === 200){
-          if(res.body){
-            this.successMessage.set(res.body.success);
-          }
+    //On ouvre la boite de dialogue
+    const dialogRef = this.dialog.open(DeleteProjectComponent,{data: {projectId: projectId}, width:"600px", height:"150px"});
 
-          //On donne à la snackbar le message
-          this.snackBar.open(
-            this.successMessage(),
-            "Fermer",
-            {
-              duration: 3000
-            }
-          )
-          //On modifi l'affichage du tableau
-         this.myProject = this.myProject.filter((p) => p.id !== projectId);
-        }
-      },
-      error: (err) =>{
-        console.error(err);
+    //Après la fermeture si c'est true au réactualise le tableau
+    dialogRef.afterClosed().subscribe(result => {
+      if(result === true){
+        this.myProject = this.myProject.filter((p) => p.id !== projectId);
       }
     })
+    
   }
 }
