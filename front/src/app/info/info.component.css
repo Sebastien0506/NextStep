@@ -1,0 +1,44 @@
+.moduleDialogue{
+    /* background-color: aqua; */
+    display: flex;
+    width: 40%;
+    height: 110px;
+    gap: 10px;
+    
+}
+
+button {
+    margin-top: 25px;
+}
+
+button mat-icon{
+    font-size: 30px;
+    width: 30px;
+    height: 30px;
+    
+}
+
+@keyframes info {
+    0% {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+    100%{
+        opacity: 1;
+        transform: scaleX(1);
+    }
+    
+}
+
+.info{
+    background-color: whitesmoke;
+    width: 80%;
+    border-radius: 5px;
+    padding: 10px;
+    animation: 
+        info 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        
+    transform-origin: left;
+    box-shadow: 2px 2px 2px 2px grey;
+}
+
