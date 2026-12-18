@@ -46,10 +46,7 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:8080"
 ]
 
-# EMAIL_HOST = 'sandbox.smtp.mailtrap.io'
-# EMAIL_HOST_USER = '91c50dc4ee469e'
-# EMAIL_HOST_PASSWORD = '8a85d77e584124'
-# EMAIL_PORT = '2525'
+
 
 EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
 
@@ -114,11 +111,11 @@ WSGI_APPLICATION = 'back.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': "app_progress",
-        "USER": "postgres",
-        "PASSWORD": "postgres",
-        "HOST": "db",
-        "PORT": "5432",
+        'NAME': os.environ.get("DB_NAME"),
+        "USER": os.environ.get("DB_USER"),
+        "PASSWORD": os.environ.get("DB_PASSWORD"),
+        "HOST": os.environ.get("DB_HOST"),
+        "PORT": os.environ.get("DB_PORT"),
     }
 }
 
