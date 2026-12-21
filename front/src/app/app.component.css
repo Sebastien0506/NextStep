@@ -1,0 +1,16 @@
+:host{
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+app-nav-bar, app-info {
+    flex-shrink: 0;
+}
+
+.content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}

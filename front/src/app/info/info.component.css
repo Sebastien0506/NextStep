@@ -42,3 +42,12 @@ button mat-icon{
     box-shadow: 2px 2px 2px 2px grey;
 }
 
+@media  screen and (max-width: 765px) {
+    .info{
+        width: 100%;
+        overflow-y: auto;
+    }
+    .moduleDialogue{
+        width: 100%;
+    }
+}
