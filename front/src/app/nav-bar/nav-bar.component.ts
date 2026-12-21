@@ -75,4 +75,8 @@ export class NavBarComponent {
       })
     }
 
+  redirectHomePage(){
+    this.route.navigate(['/']);
+  }
+
 }
