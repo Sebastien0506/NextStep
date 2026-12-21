@@ -10,6 +10,7 @@ import { DeleteObjectifComponent } from '../delete-objectif/delete-objectif.comp
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { UpdateProjectService } from './update-project.service';
 import { Router } from '@angular/router';
+import { timeout } from 'rxjs';
 @Component({
   selector: 'app-update-project',
   standalone: true,
@@ -70,7 +71,9 @@ export class UpdateProjectComponent {
     
 
     //On crée le regex pour vérifier les titres des objectifs
-    const regexObjectif = /^[\p{L}\p{N} \.-_]+$/u;
+    const regexObjectif = /^[\p{L}\p{N}\s '_-]+$/u;
+
+    
     
     //Pour chaque objectif
     for (const objectif of objectifs) {
@@ -79,6 +82,14 @@ export class UpdateProjectComponent {
 
       //On vérifie que le titre de l'bjectif ne contient aucun caractère interdit
       if(!regexObjectif.test(normalizeTitleObjectif)){
+        this.message.set("Un ou plusieurs champs contient des caractères interdit");
+         this.snackBar.open(
+          this.message(),
+          "Fermer",
+          {
+            duration: 3000
+          }
+         )
         return false;
       }
        
@@ -115,14 +126,16 @@ export class UpdateProjectComponent {
   }
 
   sendNewObjectif() {
+    console.log("appel de la fonction sendNewObjectif");
     //On récupère la fonction qui vérifie les titres des objectifs
     const checkObjectif = this.checkInput();
     
+    console.log("Résultat de checkObjectif :", checkObjectif);
+
     //On vérifie la fonction
     if(!checkObjectif){
       return;
     }
-    console.log("Résultat de checkObjectif :", checkObjectif);
 
     //On récupère l'id du projet
     const project_id = this.myProject?.id;
@@ -135,14 +148,33 @@ export class UpdateProjectComponent {
         }
         console.log("Donnée :", data);
       //On envoi la requête
-      this.updateProjectService.updateProject(project_id, data).subscribe({
+      this.updateProjectService.updateProject(project_id, data).pipe(timeout(15000)).subscribe({
           next: (res) => {
             if (res.status === 200){
+              if(res.body){
+                this.message.set(res.body.success);
+              }
+              this.snackBar.open(
+                this.message(),
+                "Fermer",
+                {
+                  duration: 3000
+                }
+              )
               this.router.navigate(['/myProject']);
             }
           },
           error: (err) => {
-            console.error("Erreur lors de la modification du projet :", err);
+            if(err.name == "TimeoutError"){
+              this.message.set("Le délai de réponse est dépasser");
+              this.snackBar.open(
+                this.message(),
+                "Fermer",
+                {
+                  duration: 3000
+                }
+              )
+            }
           }
       })
     }

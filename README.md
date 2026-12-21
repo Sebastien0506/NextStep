@@ -1,6 +1,6 @@
-# suivi_projet
+# NextStep
 
-### Suivi_projet est une application web qui permet de gérer vos projets, de définir vos objectifs et de suivre votre progression
+### NextStep est une application web qui permet de gérer vos projets, de définir vos objectifs et de suivre votre progression
 
 ## Principales fonctionnalités
 

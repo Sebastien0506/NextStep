@@ -23,38 +23,29 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-t0z9%k*r(#xr^7!ur9&8sa)t$-z^azq=v9a@+rhsr8)nkon-to'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DEBUG") == "True"
 
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1"
-]
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS").split(",")
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-CSRF_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = os.environ.get("CSRF_COOKIE_SECURE") == "False"
 
-SESSION_COOKIE_SECURE = False
-CSRF_TRUSTED_ORIGINS=[
-    "http://localhost:8080",
-    "https://localhost"
-]
-CORS_ALLOW_CREDENTIALS = True
+SESSION_COOKIE_SECURE = os.environ.get("SESSION_COOKIE_SECURE") == "False"
+CSRF_TRUSTED_ORIGINS=os.environ.get("CSRF_TRUSTED_ORIGINS").split(",")
+CORS_ALLOW_CREDENTIALS = os.environ.get("CORS_ALLOW_CREDENTIALS") == "True"
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:4200",
-    "http://localhost:8080"
-]
+CORS_ALLOWED_ORIGINS = os.environ.get("CORS_ALLOWED_ORIGINS").split(",")
 
 
 
-EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
+EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND")
 
 ANYMAIL = {
     "RESEND_API_KEY": os.getenv("RESEND_API_KEY")
 }
 
-DEFAULT_FROM_EMAIL = "onboarding@resend.dev"
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL")
 
 # Application definition
 
