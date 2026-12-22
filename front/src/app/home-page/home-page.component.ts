@@ -6,10 +6,11 @@ import { DialogLoginRegisterComponent } from '../dialog-login-register/dialog-lo
 import { LoggedService } from '../logged.service';
 import { HomePageService, ResponseUser } from './home-page.service';
 import { Router } from '@angular/router';
+import { LogoComponent } from '../logo/logo.component';
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [MatIconModule, MatButton],
+  imports: [MatIconModule, MatButton, LogoComponent],
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.css'
 })
