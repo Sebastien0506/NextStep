@@ -18,6 +18,7 @@ from django.urls import reverse
 from django_rest_passwordreset.signals import reset_password_token_created
 from django.db import DatabaseError, transaction
 from django.conf import settings
+from django.shortcuts import render
 #On crée le jeton csrf
 @ensure_csrf_cookie
 def get_csrf(request) :
@@ -234,7 +235,7 @@ def password_reset_token_created(sender, instance, reset_password_token, *args, 
     email_plaintext_message = render_to_string('email/user_reset_password.txt', context)
 
     msg = EmailMultiAlternatives(
-        "Password Reset for {title}".format(title="Some website title"),
+        "Réinitialisation de mot de passe pour le site {title}".format(title="NextStep"),
         #Message
         email_plaintext_message,
         #From
@@ -526,7 +527,13 @@ def delete_objectif(request, objectif_id) :
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
 
+def preview_email(request) :
+    context = {
+        "username": "Sébastien",
+        "reset_password_url": "#"
+    }
 
+    return render(request, "email/user_reset_password.html", context)
     
 
         
