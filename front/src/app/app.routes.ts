@@ -12,6 +12,7 @@ import { Page401Component } from './page401/page401.component';
 import { Page404Component } from './page404/page404.component';
 import { Page500Component } from './page500/page500.component';
 import { HomePageComponent } from './home-page/home-page.component';
+import { ContactComponent } from './contact/contact.component';
 
 export const routes: Routes = [
     {path: '', component: HomePageComponent},
@@ -23,8 +24,10 @@ export const routes: Routes = [
     {path: 'myProject', component: MyProjectComponent},
     {path: 'createProject', component: CreateProjectComponent},
     {path: 'updateProject', component: UpdateProjectComponent},
+    {path: 'contact', component: ContactComponent},
     {path: 'page400', component: Page400Component},
     {path: 'page401', component: Page401Component},
     {path: 'page500', component: Page500Component},
     {path: '**', component: Page404Component},
+    
 ];

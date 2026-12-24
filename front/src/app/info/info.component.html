@@ -1,14 +1,18 @@
 <div class="moduleDialogue">
-    <button mat-fab (click)="openInfoDialog()"><mat-icon>info</mat-icon></button>
+    <div class="cookie">
+        <button mat-fab (click)="openInfoDialog()"><mat-icon>info</mat-icon></button>
 
-    @if (isOpen) {
-        <div class="info">
-            <span><strong>Utilisation des Cookies:</strong></span>
-            <p>Cette application utilise uniquement des cookies nécessaires à son fonctionnement, à votre authentification et à la sécurité de votre compte.
-                Aucun cookie publicitaire ou de suivi n'est utilisé.
-            </p>
-        </div>
-      } 
+        @if (isOpen) {
+            <div class="info">
+                <span><strong>Utilisation des Cookies:</strong></span>
+                <p>Cette application utilise uniquement des cookies nécessaires à son fonctionnement, à votre authentification et à la sécurité de votre compte.
+                    Aucun cookie publicitaire ou de suivi n'est utilisé.
+                </p>
+            </div>
+          }
+    </div>
+     
+    <button mat-fab class="contact" (click)="redirectContact()">Me contacter</button>
 </div>
 
   

@@ -6,19 +6,21 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from django.http import JsonResponse
 from rest_framework.response import Response
 from back.back_progress.models import User, Project, Objective
-from back.back_progress.services.serializer import UserSerializer, LoginSerializer, UpdateUserSerializer, ProjectSerializer, ObjectiveSerializer
+from back.back_progress.services.serializer import UserSerializer, LoginSerializer, UpdateUserSerializer, ProjectSerializer, ObjectiveSerializer, MessageSerializer
 from rest_framework_simplejwt.exceptions import AuthenticationFailed, TokenError
 from rest_framework_simplejwt.tokens import RefreshToken, AccessToken
 from rest_framework import status, serializers
 from django.contrib.auth import authenticate, get_user_model
 from django.dispatch import receiver
-from django.core.mail import EmailMultiAlternatives
+from django.core.mail import EmailMultiAlternatives, EmailMessage
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django_rest_passwordreset.signals import reset_password_token_created
 from django.db import DatabaseError, transaction
 from django.conf import settings
 from django.shortcuts import render
+from django.views.decorators.csrf import csrf_exempt
+import os
 #On crée le jeton csrf
 @ensure_csrf_cookie
 def get_csrf(request) :
@@ -526,14 +528,110 @@ def delete_objectif(request, objectif_id) :
             },
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
+    
 
-def preview_email(request) :
-    context = {
-        "username": "Sébastien",
-        "reset_password_url": "#"
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def contact(request) :
+
+    #On récupère l'utilisateur
+    user = request.user
+
+    #On récupère l'email
+    email = request.data.get("email")
+
+    print("Reception des données:", request.data, flush=True)
+
+    if not email :
+        return Response(
+            {
+                "error" : "Email manquant."
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    #On récupère le sujet
+    subject = request.data.get("subject")
+
+    print("Subject", subject, flush=True)
+    #Si aucun sujet on renvoi une erreur
+    if not subject :
+        return Response(
+            {
+                "error" : "Aucun sujet donné"
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    #On récupère le message
+    content = request.data.get("content")
+    print("Content", content, flush=True)
+    #Si aucun message on renvoie une erreur
+    if not content :
+        return Response(
+            {
+                "error" : "Aucun message"
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    #On stock dans data le username, le message, et le sujet
+    data = {
+        "email": email,
+        "content": content,
+        "subject": subject
     }
+    #On initialise le serializer
+    serializer = MessageSerializer(data=data )
+    print("serializer", serializer.initial_data, flush=True)
+    try :
+        #Si le serializer est valide on le sauvegarde
+        if serializer.is_valid() :
+            print("Données validées :", serializer.validated_data, flush=True)
+            serializer.save(
+                user=user if user.is_authenticated else None
+            )
+            print("Message sauvegardé", flush=True)
 
-    return render(request, "email/user_reset_password.html", context)
+            #On fait le template  
+            html_content = render_to_string('email/contact.html', {
+                    'user_name': 'Django Developper',
+                    'user_email': 'delivered@resend.dev',
+                    'dashboard_url': 'https://example.com/dashboard',
+                    })
+            #On crée le message
+            message = EmailMessage(
+                    subject="Welcome to Our Service!",
+                    body=html_content,
+                    from_email=" Acme <onboarding@resend.dev>",
+                    to=[os.environ.get("EMAIL_ADRESS")]
+                    )
+            #On envoi le message
+            message.content_subtype = "html"
+            message.send()
+
+                    
+            return Response (
+                {
+                    "success" : "Votre demande à bien été envoyer"
+                },
+                status=status.HTTP_200_OK
+            )
+        else :
+            print("Erreurs serializer :", serializer.errors, flush=True)
+
+            return Response(
+                serializer.errors,
+                status=status.HTTP_400_BAD_REQUEST
+            )
+    #On retourne une erreur
+    except Exception as e:
+        print("Erreur :", str(e), flush=True)
+        return Response(
+            serializer.errors,
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
+
+
+
+
     
 
         

@@ -1,6 +1,8 @@
 from rest_framework import serializers
-from back.back_progress.models import User, Objective, Project
+from back.back_progress.models import User, Objective, Project, Message
 import html
+from django.core.validators import validate_email
+from django.core.exceptions import ValidationError
 class UserSerializer(serializers.ModelSerializer) :
     class Meta :
         model = User
@@ -188,7 +190,38 @@ class ProjectSerializer(serializers.ModelSerializer) :
 
         return instance
     
+#On crée le serializer pour les messages
+class MessageSerializer(serializers.ModelSerializer) :
+
+    class Meta :
+        model = Message
+        fields = ['content', 'subject', 'email']
+
+    def validate_content(self, value) :
+        #On vérifie que tous les caractères sois autorisé
+        if not all(char.isalnum() or char in ["-", "'", " ", "?", ".", "!", "’"] for char in value) :
+            raise serializers.ValidationError("Le champs contient des caractères interdit.")
+         
+        return value
     
+    def validate_subject(self, value) :
+        #On vérifie que le champs contient uniquement des caractères autorisé
+        if not all(char.isalnum() or char in ["-", "'", " ", "?", ",", ".", "!", ":", ";", "(", ")", "’"] for char in value) :
+            raise serializers.ValidationError("Le champs contient des caractères interdit.")
+        
+        return value
+    
+    def validate_email(self, value) :
+        try :
+            validate_email(value)
+        except ValidationError:
+            raise serializers.ValidationError("Email invalide")
+        
+        return value
+    
+
+
+        
 
 
         

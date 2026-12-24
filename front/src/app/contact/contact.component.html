@@ -1,0 +1,24 @@
+<div class="pageContact">
+    
+    <div class="formContact">
+        <h4>Me Contacter</h4>
+        <form class="formInput">
+            <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input type="text" matInput placeholder="Email" required [formControl]="emailInput">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Objet</mat-label>
+                <input type="text" matInput placeholder="Renseignez l'objet de votre demande" required [formControl]="subjectInput">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Commentaire</mat-label>
+                <textarea matInput placeholder="Écrivez votre commentaire" rows="8" required [formControl]="commentInput"></textarea>
+            </mat-form-field>
+        </form>
+        <button mat-flat-button style="background-color: green;" type="submit" (click)="sendRequest()">
+            Envoyer
+            <mat-icon iconPositionEnd>send</mat-icon>
+        </button>
+    </div>
+</div>
