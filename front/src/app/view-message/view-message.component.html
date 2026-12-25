@@ -1,0 +1,32 @@
+<div class="pageViewMessage">
+    <form action="" class="form">
+        <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input type="text" matInput [value]="email" readonly>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Sujet</mat-label>
+            <input type="text" matInput [value]="subject" readonly>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+            <mat-label>Commentaire</mat-label>
+            <textarea matInput rows="8" [value]="content" readonly></textarea>
+        </mat-form-field>
+        <div class="buttonCheckBox">
+            <span>
+                <mat-checkbox [checked]="data.is_read"></mat-checkbox>
+                Lu
+            </span>
+            <span>
+                <mat-checkbox [checked]="data.is_processed"></mat-checkbox>
+                En cours
+            </span>
+        </div>
+        <div class="buttonDeleteAndCancel">
+            <button mat-button>Supprimez</button>
+            <button mat-button (click)="closeDialog()">Annulez</button>
+        </div>
+        
+    </form>
+</div>
+

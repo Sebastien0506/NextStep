@@ -1,0 +1,25 @@
+.pageViewMessage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: calc(100dvh - 50px);
+}
+
+.form{
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+}
+
+.buttonCheckBox{
+    display: flex;
+    justify-content: space-around;
+}
+
+.buttonDeleteAndCancel {
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+}
+
