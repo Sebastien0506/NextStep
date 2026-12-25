@@ -1,0 +1,24 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+
+export interface Message{
+  id: number;
+  email: string;
+  subject: string;
+  content: string;
+  is_read: boolean;
+  is_processed: boolean;
+}
+@Injectable({
+  providedIn: 'root'
+})
+export class MessagesService {
+
+  constructor(private http: HttpClient) { }
+
+  //On fait la requête pour récupérer les messages
+  getMessages():Observable<Message[]>{
+    return this.http.get<Message[]>('api/get_message/', {withCredentials: true});
+  }
+}
