@@ -57,19 +57,28 @@
         <table mat-table [dataSource]="unreadMessages()">
             <ng-container matColumnDef="subject">
                 <th mat-header-cell *matHeaderCellDef>Sujet</th>
-                <td mat-cell *matCellDef="let message">{{message.subject}}</td>
+                <td mat-cell *matCellDef="let messages">{{messages.subject}}</td>
             </ng-container>
             <ng-container matColumnDef="content">
                 <th mat-header-cell *matHeaderCellDef>Commentaire</th>
-                <td mat-cell *matCellDef="let message">{{message.content}}</td>
+                <td mat-cell *matCellDef="let messages">{{messages.content}}</td>
             </ng-container>
             <ng-container matColumnDef="email">
                 <th mat-header-cell *matHeaderCellDef>Email</th>
-                <td mat-cell *matCellDef="let message">{{message.email}}</td>
+                <td mat-cell *matCellDef="let messages">
+                    @if(messages.email){
+                        <p>{{messages.email}}</p>
+                    }@else {
+                        <p>Aucune email</p>
+                    }
+                </td>
             </ng-container>
             <ng-container matColumnDef="action">
                 <th mat-header-cell *matHeaderCellDef>Actions</th>
-                <td mat-cell *matCellDef="let message">{{message.action}}</td>
+                <td mat-cell *matCellDef="let messages">
+                    <button mat-button (click)="viewMessage(messages.id)"><mat-icon>visibility</mat-icon></button>
+                    <button mat-button (click)="deleteMessage(messages.id)"><mat-icon>delete_outline</mat-icon></button>
+                </td>
             </ng-container>
             
             <tr mat-header-row *matHeaderRowDef="displayedColumnsMessageNotRead"></tr>
@@ -81,23 +90,28 @@
         <table mat-table [dataSource]="readMessages()">
             <ng-container matColumnDef="subject">
                 <th mat-header-cell *matHeaderCellDef>Sujet</th>
-                <td mat-cell *matCellDef="let message">{{message.subject}}</td>
+                <td mat-cell *matCellDef="let messages">{{messages.subject}}</td>
             </ng-container>
             <ng-container matColumnDef="content">
                 <th mat-header-cell *matHeaderCellDef>Commentaire</th>
-                <td mat-cell *matCellDef="let message">{{message.content}}</td>
+                <td mat-cell *matCellDef="let messages">{{messages.content}}</td>
             </ng-container>
             <ng-container matColumnDef="email">
                 <th mat-header-cell *matHeaderCellDef>Email</th>
-                <td mat-cell *matCellDef="let message">{{message.email}}</td>
-            </ng-container>
-            <ng-container matColumnDef="is_processed">
-                <th mat-header-cell *matHeaderCellDef>En cours</th>
-                <td mat-cell *matCellDef="let message">{{message.is_processed}}</td>
+                <td mat-cell *matCellDef="let messages">
+                    @if(messages.email){
+                        <p>{{messages.email}}</p>
+                    } @else {
+                        <p>Aucune email</p>
+                    }
+                </td>
             </ng-container>
             <ng-container matColumnDef="action">
                 <th mat-header-cell *matHeaderCellDef>Actions</th>
-                <td mat-cell *matCellDef="let message">{{message.action}}</td>
+                <td mat-cell *matCellDef="let messages">
+                    <button mat-button (click)="viewMessage(messages.id)"><mat-icon>visibility</mat-icon></button>
+                    <button mat-button (click)="deleteMessage(messages.id)"><mat-icon>delete_outline</mat-icon></button>
+                </td>
             </ng-container>
             
             <tr mat-header-row *matHeaderRowDef="displayedColumnsMessageRead"></tr>
@@ -108,23 +122,28 @@
         <table mat-table [dataSource]="inProcess()">
             <ng-container matColumnDef="subject">
                 <th mat-header-cell *matHeaderCellDef>Sujet</th>
-                <td mat-cell *matCellDef="let message">{{message.subject}}</td>
+                <td mat-cell *matCellDef="let messages">{{messages.subject}}</td>
             </ng-container>
             <ng-container matColumnDef="content">
                 <th mat-header-cell *matHeaderCellDef>Commentaire</th>
-                <td mat-cell *matCellDef="let message">{{message.content}}</td>
+                <td mat-cell *matCellDef="let messages">{{messages.content}}</td>
             </ng-container>
             <ng-container matColumnDef="email">
                 <th mat-header-cell *matHeaderCellDef>Email</th>
-                <td mat-cell *matCellDef="let message">{{message.email}}</td>
-            </ng-container>
-            <ng-container matColumnDef="is_processed">
-                <th mat-header-cell *matHeaderCellDef>En cours</th>
-                <td mat-cell *matCellDef="let message">{{message.is_processed}}</td>
+                <td mat-cell *matCellDef="let messages">
+                    @if(messages.email){
+                        <p>{{messages.email}}</p>
+                    } @else {
+                        <p>Aucune email</p>
+                    }
+                </td>
             </ng-container>
             <ng-container matColumnDef="action">
                 <th mat-header-cell *matHeaderCellDef>Actions</th>
-                <td mat-cell *matCellDef="let message">{{message.action}}</td>
+                <td mat-cell *matCellDef="let messages">
+                    <button mat-button (click)="viewMessage(messages.id)"><mat-icon>visibility</mat-icon></button>
+                    <button mat-button (click)="deleteMessage(messages.id)"><mat-icon>delete_outline</mat-icon></button>
+                </td>
             </ng-container>
             
             <tr mat-header-row *matHeaderRowDef="displayedColumnsMessageInProcess"></tr>

@@ -32,7 +32,7 @@ export class MessagesComponent {
 
   displayedColumnsMessageNotRead: string[] = ["subject", "content", "email", "action"];
 
-  displayedColumnsMessageRead: string[] = ["subject", "content", "email", "is_processed", "action"]
+  displayedColumnsMessageRead: string[] = ["subject", "content", "email", "action"]
 
   displayedColumnsMessageInProcess: string[] = ["subject", "content", "email", "action"];
 
