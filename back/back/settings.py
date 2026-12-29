@@ -29,7 +29,7 @@ ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS").split(",")
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-CSRF_COOKIE_SECURE = os.environ.get("CSRF_COOKIE_SECURE") == "False"
+CSRF_COOKIE_SECURE = os.environ.get("CSRF_COOKIE_SECURE") == "True"
 
 SESSION_COOKIE_SECURE = os.environ.get("SESSION_COOKIE_SECURE") == "False"
 CSRF_TRUSTED_ORIGINS=os.environ.get("CSRF_TRUSTED_ORIGINS").split(",")

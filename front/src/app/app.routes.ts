@@ -13,7 +13,8 @@ import { Page404Component } from './page404/page404.component';
 import { Page500Component } from './page500/page500.component';
 import { HomePageComponent } from './home-page/home-page.component';
 import { ContactComponent } from './contact/contact.component';
-
+import { MessagesComponent } from './messages/messages.component';
+import { ViewMessageComponent } from './view-message/view-message.component';
 export const routes: Routes = [
     {path: '', component: HomePageComponent},
     {path: 'login', component: LoginComponent},
@@ -28,6 +29,8 @@ export const routes: Routes = [
     {path: 'page400', component: Page400Component},
     {path: 'page401', component: Page401Component},
     {path: 'page500', component: Page500Component},
+    {path: 'messages', component: MessagesComponent},
+    // {path: 'viewMessage/:message', component: ViewMessageComponent},
     {path: '**', component: Page404Component},
     
 ];

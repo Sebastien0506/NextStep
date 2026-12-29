@@ -141,7 +141,7 @@ export class LoginComponent {
       this.LoginService.sendRequestLogin(data).subscribe({
         next: (res) => {
           console.log("Connexion Réussie")
-          this.logged.isLogged.set(true);
+          this.logged.checkLogin();
           this.successMessage.set(res.success ?? '');
           this.snackBar.open(
             this.successMessage(),

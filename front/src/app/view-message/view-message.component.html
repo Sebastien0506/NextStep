@@ -14,16 +14,16 @@
         </mat-form-field>
         <div class="buttonCheckBox">
             <span>
-                <mat-checkbox [checked]="data.is_read"></mat-checkbox>
+                <mat-checkbox [checked]="data.is_read" (change)="eventChangeIsRead($event.checked)"></mat-checkbox>
                 Lu
             </span>
             <span>
-                <mat-checkbox [checked]="data.is_processed"></mat-checkbox>
+                <mat-checkbox [checked]="data.is_processed" (change)="eventChangeIsProcessed($event.checked)"></mat-checkbox>
                 En cours
             </span>
         </div>
         <div class="buttonDeleteAndCancel">
-            <button mat-button>Supprimez</button>
+            <button mat-button (click)="sendUpdate(data.id)">Modifier</button>
             <button mat-button (click)="closeDialog()">Annulez</button>
         </div>
         

@@ -1,0 +1,20 @@
+.pageDeleteMessage {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.buttonDelete {
+    padding: 5%;
+    display: flex;
+    gap: 5%;
+}
+
+.confirm-delete{
+    background-color: #dc3545 !important;
+    color: white !important;
+}

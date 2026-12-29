@@ -3,12 +3,14 @@
         <button mat-icon-button class="example-icon" aria-label="Example icon-button with meu icon" [matMenuTriggerFor]="menu">
             <mat-icon>menu</mat-icon>
             <mat-menu #menu="matMenu">
-                    <button mat-menu-item (click)="sendRequestLogout()">Déconnexion</button>
-                    <button mat-menu-item (click)="redirectMyProject()">Mes projets</button>
-                    <button mat-menu-item routerLink="/userProfile">Mon Profil</button>
+                    <button mat-menu-item (click)="sendRequestLogout()"><mat-icon>logout</mat-icon> Déconnexion</button>
+                    <button mat-menu-item (click)="redirectMyProject()"><mat-icon>folder_open</mat-icon> Mes projets</button>
+                    <button mat-menu-item routerLink="/userProfile"><mat-icon>account_circle</mat-icon> Mon Profil</button>
+                    @if(logged.isStaff()){
+                        <button mat-menu-item (click)="redirectMessages()">Message</button>
+                    }
             </mat-menu>
         </button>
     }
-    
     <app-logo (click)="redirectHomePage()"></app-logo>
 </mat-toolbar>

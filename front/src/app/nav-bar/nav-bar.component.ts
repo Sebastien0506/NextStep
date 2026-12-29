@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { MatToolbarModule} from '@angular/material/toolbar';
 import { MatIconModule} from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -20,7 +20,12 @@ import { LogoComponent } from '../logo/logo.component';
   styleUrl: './nav-bar.component.css'
 })
 export class NavBarComponent {
-    constructor(public logged: LoggedService, private route: Router, private navBarService: NavBarService){}
+    constructor(public logged: LoggedService, private route: Router, private navBarService: NavBarService){
+      effect(() => {
+        console.log("Valeur de isLogged", this.logged.isLogged());
+        console.log("Valeur de isStaff : ", this.logged.isStaff());
+      })
+    }
 
     private dialog = inject(MatDialog);
 
@@ -31,6 +36,7 @@ export class NavBarComponent {
 
     ngOnInit(){
      this.logged.checkLogin();
+     
     }
 
     redirectMyProject(){
@@ -79,4 +85,7 @@ export class NavBarComponent {
     this.route.navigate(['/']);
   }
 
+  redirectMessages(){
+    this.route.navigate(['/messages']);
+  }
 }

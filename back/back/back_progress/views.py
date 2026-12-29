@@ -1,11 +1,11 @@
 from django.shortcuts import render
 from django.middleware.csrf import get_token
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated, IsAdminUser
 from rest_framework.decorators import api_view, permission_classes, authentication_classes
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.http import JsonResponse
 from rest_framework.response import Response
-from back.back_progress.models import User, Project, Objective
+from back.back_progress.models import User, Project, Objective, Message
 from back.back_progress.services.serializer import UserSerializer, LoginSerializer, UpdateUserSerializer, ProjectSerializer, ObjectiveSerializer, MessageSerializer
 from rest_framework_simplejwt.exceptions import AuthenticationFailed, TokenError
 from rest_framework_simplejwt.tokens import RefreshToken, AccessToken
@@ -42,22 +42,27 @@ def get_token_for_user(user) :
 @authentication_classes([])
 @permission_classes([AllowAny])
 def check_login(request) :
+    #On récupère le cookie
     token = request.COOKIES.get("access_token")
 
     if not token :
         return Response({"isLogged": False})
     
     try :
+        #On valide le token
         validated_token = AccessToken(token)
 
         user_id = validated_token["user_id"]
         User = get_user_model()
 
         is_logged = User.objects.filter(pk=user_id, is_active=True).exists()
-
-        return Response({"isLogged": is_logged})
+        
+        #On récupère is_staff
+        user_is_staff = User.objects.filter(pk=user_id, is_staff=True).exists()
+        print("Valeur de user_si_staff :", user_is_staff, flush=True)
+        return Response({"isLogged": is_logged, "isStaff": user_is_staff})
     except (TokenError, KeyError) :
-        return Response({"isLogged": False})
+        return Response({"isLogged": False, "isStaff": False})
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
@@ -629,9 +634,104 @@ def contact(request) :
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
 
+@api_view(["GET"])
+@permission_classes([IsAdminUser])
+def get_message(request) :
+    #On récupère les message
+    messages = Message.objects.all()
 
+    #Si aucun message on renvoi un message
+    if not messages :
+        return Response(
+            {
+                "error" : "Aucun message"
+            },
+            status=status.HTTP_404_NOT_FOUND
+        )
+    
+    serializer = MessageSerializer(messages, many=True)
 
+    #On envoi les données
+    return Response(serializer.data)
 
+@api_view(["POST"])
+@permission_classes([IsAdminUser])
+def update_message(request, messageId) :
+
+    #On vérifie si le message existe en base de données
+    message = Message.objects.filter(id=messageId).first()
+    print("Message :", message, flush=True)
+    #Si le message n'existe pas on renvoi une erreur
+    if not message :
+        return Response(
+            {
+                "error" : "Aucun message trouvée."
+            },
+            status=status.HTTP_404_NOT_FOUND
+        )
+    
+    #On initialise le serializer
+    serializer = MessageSerializer(message, data=request.data, partial= True)
+    print("Valeur du serializer : ", serializer.initial_data, flush=True)
+    try :
+        #Si le serializer est valide on sauvegarde
+        if serializer.is_valid() :
+            serializer.save()
+
+            return Response(
+                    {
+                        "success" : "Message modifier avec succès."
+                    },
+                    status=status.HTTP_200_OK
+                )
+        print("Erreur du serializer :", serializer.errors, flush=True)
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    except Exception as e :
+        print("Erreur lors de la sauvegarde:", str(e), flush=True)
+
+        return Response(
+            {"error" : "Erreur lors de la sauvegarde."},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
+    
+@api_view(["DELETE"])
+@permission_classes([IsAdminUser])
+def delete_message(request, message_id):
+
+    #On récupère le message
+    message = Message.objects.filter(id=message_id).first()
+
+    #Si aucun message on renvoi un message d'erreur
+    if not message :
+        return Response(
+            {
+                "error" : "Aucun message trouvée."
+            },
+            status=status.HTTP_404_NOT_FOUND
+        )
+    
+    try :
+        message.delete()
+
+        return Response(
+            {
+                "success" : "Message suprimer avec succès."
+            },
+            status=status.HTTP_200_OK
+        )
+    
+    except Exception as e :
+        print("Erreur lors de la suppression du message.", str(e))
+
+        return Response(
+            {
+                "error" : "Une erreur est survenue lors de la suppression du message."
+            },
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
     
 
         

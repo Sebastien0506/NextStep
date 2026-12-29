@@ -195,7 +195,7 @@ class MessageSerializer(serializers.ModelSerializer) :
 
     class Meta :
         model = Message
-        fields = ['content', 'subject', 'email']
+        fields = ['id', "is_read", "is_processed", 'content', 'subject', 'email']
 
     def validate_content(self, value) :
         #On vérifie que tous les caractères sois autorisé
