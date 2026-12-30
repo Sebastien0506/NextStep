@@ -11,11 +11,11 @@ import { MatIcon } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { DeleteMessageComponent } from '../delete-message/delete-message.component';
-
+import { MatExpansionModule } from '@angular/material/expansion';
 @Component({
   selector: 'app-messages',
   standalone: true,
-  imports: [MatTabsModule, MatTableModule, MatCheckboxModule, MatIcon, MatButtonModule],
+  imports: [MatTabsModule, MatTableModule, MatCheckboxModule, MatIcon, MatButtonModule, MatExpansionModule],
   templateUrl: './messages.component.html',
   styleUrl: './messages.component.css'
 })
@@ -45,6 +45,8 @@ export class MessagesComponent {
   // displayedColumnsMessagesInProcess : string[] = 
   errorMessage = signal("");
   successMessage = signal("");
+
+  readonly panelOpenState = signal(false);
   //Au chargement de la page on fait la requête pour récupérer les messages
   ngOnInit(){
       this.getMessage();

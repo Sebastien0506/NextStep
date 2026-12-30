@@ -16,7 +16,7 @@
     align-items: center;
     border-radius: 5px;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
-    overflow: scroll;
+    overflow: auto;
 }
 
 h4 {
@@ -30,4 +30,17 @@ h4 {
     width: 60%;
 }
 
+@media  screen and (max-width: 750px) {
+    .formContact{
+        
+        width: 90%;
+    }
 
+    .formInput {
+        width: 90%;
+    }
+    .formContact .formInput mat-form-field{
+        
+        max-width: 100%;
+    }
+}

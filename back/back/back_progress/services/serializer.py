@@ -199,7 +199,7 @@ class MessageSerializer(serializers.ModelSerializer) :
 
     def validate_content(self, value) :
         #On vérifie que tous les caractères sois autorisé
-        if not all(char.isalnum() or char in ["-", "'", " ", "?", ".", "!", "’"] for char in value) :
+        if not all(char.isalnum() or char in ["-", "'", " ", "?", ".", "!", "’", ",", ":", ";", "(", ")"] for char in value) :
             raise serializers.ValidationError("Le champs contient des caractères interdit.")
          
         return value
