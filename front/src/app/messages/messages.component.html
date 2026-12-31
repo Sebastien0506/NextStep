@@ -180,7 +180,7 @@
         </mat-tab>
         <mat-tab label="Messages non lu">
             @for(messages of unreadMessages(); track messages.id){
-                <mat-accordion>
+                <mat-accordion class="messages">
                     <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)">
                       <mat-expansion-panel-header>
                         <mat-panel-title> <p>{{messages.subject}}</p> </mat-panel-title>
@@ -201,7 +201,7 @@
         </mat-tab>
         <mat-tab label="Messages lu">
             @for(messages of readMessages(); track messages.id){
-                <mat-accordion>
+                <mat-accordion class="messages">
                     <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)">
                       <mat-expansion-panel-header>
                         <mat-panel-title> <p>{{messages.subject}}</p> </mat-panel-title>
@@ -225,7 +225,7 @@
         </mat-tab>
         <mat-tab label="En cours">
             @for(messages of inProcess(); track messages.id){
-                <mat-accordion>
+                <mat-accordion class="messages">
                     <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)">
                       <mat-expansion-panel-header>
                         <mat-panel-title> <p>{{messages.subject}}</p> </mat-panel-title>

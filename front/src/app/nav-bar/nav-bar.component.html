@@ -7,7 +7,7 @@
                     <button mat-menu-item (click)="redirectMyProject()"><mat-icon>folder_open</mat-icon> Mes projets</button>
                     <button mat-menu-item routerLink="/userProfile"><mat-icon>account_circle</mat-icon> Mon Profil</button>
                     @if(logged.isStaff()){
-                        <button mat-menu-item (click)="redirectMessages()">Message</button>
+                        <button mat-menu-item (click)="redirectMessages()"><mat-icon>mail</mat-icon> Message</button>
                     }
             </mat-menu>
         </button>

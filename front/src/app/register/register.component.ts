@@ -52,38 +52,44 @@ export class RegisterComponent {
     const password = this.passwordInput.value?.trim();
 
     //On vérifie si tous les champs sont présent
-    if(!username || !lastname || !email || !password){
+    if( !username || !email || !password){
         this.errorMessage.set("Un champs est manquant.");
         this.snackBar.open(this.errorMessage(), "Fermer", {duration: 3000});
 
         return false;
     }
+    //Si le username est présent
+    
+        //On crée le regex de username
+      const regexUsername = /^[\p{L}-]+$/u;
 
-    //On crée le regex de username
-    const regexUsername = /^[\p{L}-]+$/u;
+      //On normalize le username
+      const normalizeUsername = username.normalize("NFC");
 
-    //On normalize le username
-    const normalizeUsername = username.normalize("NFC");
+      //On vérifie que le le username correspond bien au regex
+      if(!regexUsername.test(normalizeUsername)){
+          this.errorMessage.set("Le champ 'Nom' contient des caractères non autorisé.");
+          this.snackBar.open(this.errorMessage(), "Fermer", {duration: 3000});
+          return false;
+      }
+    
+    
+    //Si lastname est présent
+    if(lastname){
+      //On fait la vérification pour les prénom
+      const regexLastName = /^[\p{L} -]+$/u;
 
-    //On vérifie que le le username correspond bien au regex
-    if(!regexUsername.test(normalizeUsername)){
-         this.errorMessage.set("Le champ 'Nom' contient des caractères non autorisé.");
-         this.snackBar.open(this.errorMessage(), "Fermer", {duration: 3000});
-         return false;
+      //On normalize le prénom
+      const normalizeLastName = lastname.normalize("NFC");
+
+      //On vérifie que le prénom contient uniquement des caractères autorisé.
+      if(!regexLastName.test(normalizeLastName)){
+        this.errorMessage.set("Le champs 'Prénom' contient des caractères non autorisé.");
+        this.snackBar.open(this.errorMessage(), "Fermer", { duration: 3000});
+        return false;
+      }
     }
-
-    //On fait la vérification pour les prénom
-    const regexLastName = /^[\p{L} -]+$/u;
-
-    //On normalize le prénom
-    const normalizeLastName = lastname.normalize("NFC");
-
-    //On vérifie que le prénom contient uniquement des caractères autorisé.
-    if(!regexLastName.test(normalizeLastName)){
-      this.errorMessage.set("Le champs 'Prénom' contient des caractères non autorisé.");
-      this.snackBar.open(this.errorMessage(), "Fermer", { duration: 3000});
-      return false;
-    }
+    
 
     if(!email?.includes("@") || !email.includes(".")){
       this.errorMessage.set("Adresse email invalide.");

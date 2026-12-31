@@ -1,22 +1,21 @@
 <div class="pageConnexion">
     <div class="card_form">
-        <form class="form" (ngSubmit)="sendRequest()">
+        <form (submit)="sendRequest()">
             <h6>Connexion</h6>
-            <mat-form-field>
+            <mat-form-field appearance="outline">
                 <mat-label>Email</mat-label>
-                <input type="text" matInput [formControl]="emailInput" autocapitalize="none">
+                <input type="text" matInput [formControl]="emailInput">
             </mat-form-field>
-            
-            <mat-form-field>
-                <mat-label>Password</mat-label>
+            <mat-form-field appearance="outline">
+                <mat-label>Mot de passe</mat-label>
                 <input type="password" matInput [formControl]="passwordInput">
             </mat-form-field>
-            <button mat-raised-button type="submit">Connexion</button>
+            <div class="button">
+                <button mat-flat-button type="submit" class="buttonLogin">Connexion</button>
+                <button mat-stroked-button (click)="redirectResetPassword()">Mot de passe oublier ?</button>
+            </div>
+            
         </form>
-        <button mat-raised-button (click)="redirectResetPassword()">Mot de passe oublier ?</button>
     </div>
-    
-
-    
 </div>
 

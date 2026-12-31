@@ -1,23 +1,23 @@
 <div class="pageInscription">
     <form class="form" (ngSubmit)="sendRequest()">
         <h6>Inscription</h6>
-            <mat-form-field>
+            <mat-form-field appearance="outline">
                 <mat-label>Nom</mat-label>
-                <input type="text" matInput [formControl]="usernameInput">
+                <input type="text" matInput [formControl]="usernameInput" required>
             </mat-form-field>
-            <mat-form-field>
-                <mat-label>Prénom</mat-label>
+            <mat-form-field appearance="outline">
+                <mat-label>Prénom (facultatif)</mat-label>
                 <input type="text" matInput [formControl]="lastnameInput">
             </mat-form-field>
-            <mat-form-field>
+            <mat-form-field appearance="outline">
                 <mat-label>Email</mat-label>
-                <input type="text" matInput [formControl]="emailInput" autocapitalize="none">
+                <input type="text" matInput [formControl]="emailInput" autocapitalize="none" required>
             </mat-form-field>
-            <mat-form-field>
+            <mat-form-field appearance="outline">
                 <mat-label>Password</mat-label>
-                <input type="password" matInput [formControl]="passwordInput">
+                <input type="password" matInput [formControl]="passwordInput" required>
             </mat-form-field>
-            <button mat-raised-button type="submit">Inscription</button>
+            <button mat-flat-button class="button" type="submit">Inscription</button>
         
         
     </form>

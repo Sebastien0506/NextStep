@@ -75,7 +75,7 @@ def register(request) :
     password: str = request.data.get("password")
 
     #On vérifie que tous les champs sont présent
-    if not username or not last_name or not email or not password :
+    if not username or not email or not password :
         return Response(
             {
                "error" : "Un champs est manquant"
